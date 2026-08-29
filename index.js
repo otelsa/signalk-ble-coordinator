@@ -185,9 +185,26 @@ module.exports = function (app) {
     // Runs on every failure regardless of whether the shared-adapter
     // threshold below is reached - see the deviceFailures comment above
     // for why the two counters have to be independent.
-    await handleDeviceEvent(event)
+    const deviceActionTaken = await handleDeviceEvent(event)
 
     if (consecutiveFailures < options.adapterResetAfterFailures) return
+
+    // Both watchdogs read the same event stream, so on a host with only
+    // one active device (or one that happens to be the sole source of
+    // failures right now), a single failure event can cross both
+    // thresholds at once. If the device path already disconnected/reset/
+    // restarted for this exact event, running the shared-adapter action
+    // too would be a redundant, back-to-back repeat of the same physical
+    // operation (or worse, a second hciconfig down/up right on top of
+    // the first one's sleeps) - skip it and just clear the counter, same
+    // as a real recovery would.
+    if (deviceActionTaken) {
+      debugLog('shared-adapter threshold also reached, but the device-scoped watchdog already acted on this event - skipping a redundant action', {
+        consumer: event.consumer
+      })
+      consecutiveFailures = 0
+      return
+    }
 
     const now = Date.now()
     if (now - lastAdapterResetAt < options.adapterResetCooldownMs) {
