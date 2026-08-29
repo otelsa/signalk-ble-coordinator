@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "lockDir": {
+      "type": "string",
+      "title": "BLE coordination directory (shared with consumer plugins)",
+      "default": "/tmp/signalk-ble"
+    },
+    "tickMs": {
+      "type": "number",
+      "title": "Coordinator poll interval in milliseconds",
+      "default": 1000,
+      "minimum": 250,
+      "maximum": 10000
+    },
+    "adapterInterface": {
+      "type": "string",
+      "title": "BLE adapter interface name for hciconfig reset",
+      "default": "hci0"
+    },
+    "adapterResetAfterFailures": {
+      "type": "number",
+      "title": "Consecutive failure events (from any consumer, any device) before resetting the BLE adapter (hci0 down/up)",
+      "default": 3,
+      "minimum": 2,
+      "maximum": 10
+    },
+    "adapterResetCooldownMs": {
+      "type": "number",
+      "title": "Minimum time between automatic BLE adapter resets in milliseconds",
+      "default": 60000,
+      "minimum": 10000
+    },
+    "bluetoothRestartAfterResets": {
+      "type": "number",
+      "title": "Escalate to a bluetoothd restart after this many consecutive adapter resets fail to produce a success",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "deviceResetAfterFailures": {
+      "type": "number",
+      "title": "Consecutive failures for the SAME device before recovering just that device - catches a single device stuck on a wedged BLE connection while its siblings keep succeeding, which the shared counter above can never see",
+      "default": 3,
+      "minimum": 2,
+      "maximum": 10
+    },
+    "deviceResetCooldownMs": {
+      "type": "number",
+      "title": "Minimum time between automatic per-device recovery attempts for the same device, in milliseconds",
+      "default": 120000,
+      "minimum": 10000
+    },
+    "deviceDisconnectTimeoutMs": {
+      "type": "number",
+      "title": "Timeout for the targeted 'bluetoothctl disconnect <mac>' recovery attempt on a stuck device, in milliseconds",
+      "default": 6000,
+      "minimum": 2000,
+      "maximum": 20000
+    }
+  }
+}

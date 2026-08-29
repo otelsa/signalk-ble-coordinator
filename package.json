@@ -1,0 +1,34 @@
+{
+  "name": "signalk-ble-coordinator",
+  "version": "0.3.0",
+  "description": "Coordinates shared BLE adapter access between multiple Signal K BLE plugins on a single onboard adapter: enforces exclusive GATT windows by suppressing scanning, runs a shared two-tier adapter-health watchdog (hci0 reset, escalating to a bluetoothd restart if that doesn't help) fed by consumer success/failure events, tracks per-device failure streaks so one device stuck on a wedged BLE connection can be recovered on its own without resetting the shared adapter, and publishes unified BLE status.",
+  "main": "index.js",
+  "keywords": [
+    "signalk-node-server-plugin",
+    "signalk-category-utility",
+    "signalk",
+    "ble",
+    "bluetooth",
+    "coordinator"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/otelsa/signalk-ble-coordinator.git"
+  },
+  "author": "Alexander Pilarczyk <alexander@pilarczyk.de>",
+  "signalk": {
+    "displayName": "BLE Coordinator"
+  },
+  "files": [
+    "index.js",
+    "schema.json",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --check index.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "Apache-2.0"
+}
